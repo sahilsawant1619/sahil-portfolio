@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@source not "../public/assets/aistudio";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --hero-bg-base: #EAE5E1;
+  --hero-bg-glow: #F2EEEB;
+  --hero-bg-edge: #E4DFDA;
+  --hero-ink-primary: #171515;
+  --hero-ink-muted: #847F7B;
+  --hero-ink-secondary: #3E3B38;
+  --hero-ink-subtle: #66615D;
+  --hero-border: rgba(23, 21, 21, 0.11);
+  --hero-border-soft: rgba(23, 21, 21, 0.09);
+  --hero-dot: #827F7D;
+}
+
+.dark {
+  --hero-bg-base: #161415;
+  --hero-bg-glow: #262022;
+  --hero-bg-edge: #110F10;
+  --hero-ink-primary: #ECE7E3;
+  --hero-ink-muted: #787370;
+  --hero-ink-secondary: #CFCAC5;
+  --hero-ink-subtle: #9A9590;
+  --hero-border: rgba(255, 255, 255, 0.11);
+  --hero-border-soft: rgba(255, 255, 255, 0.12);
+  --hero-dot: #8A8581;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--hero-bg-base);
+  color: var(--hero-ink-primary);
+  overflow-x: clip;
+}
+
+/* Tactile warm architectural ambient lighting matching reference screenshot & video */
+.hero-canvas {
+  background-color: var(--hero-bg-base);
+  background-image:
+    radial-gradient(ellipse 68% 64% at 46% 32%, var(--hero-bg-glow) 0%, transparent 72%),
+    radial-gradient(ellipse 95% 85% at 50% 50%, transparent 52%, var(--hero-bg-edge) 100%);
+  transition:
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Very fine photographic paper/matte charcoal surface grain */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* 3D spiral notepad helpers — fast, full-opacity flip over top spiral rings and down behind the pad */
+.notepad-stage {
+  perspective: 1100px;
+  perspective-origin: 50% 44%;
+}
+
+@keyframes notepadPageFlipFull {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 20;
+  }
+  28% {
+    transform: rotateX(90deg);
+    z-index: 20;
+  }
+  56% {
+    transform: rotateX(180deg);
+    z-index: 20;
+  }
+  57% {
+    transform: rotateX(183deg);
+    z-index: 1;
+  }
+  82% {
+    transform: rotateX(270deg);
+    z-index: 1;
+  }
+  100% {
+    transform: rotateX(360deg);
+    z-index: 1;
+  }
+}
+
+@keyframes notepadFrontShade {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0.14;
+  }
+}
+
+@keyframes notepadUnderShadow {
+  0% {
+    opacity: 0.24;
+  }
+  45% {
+    opacity: 0.04;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.notepad-leaf-flip {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform-origin: 50% 7px;
+  will-change: transform;
+  animation: notepadPageFlipFull 0.56s cubic-bezier(0.32, 0.02, 0.24, 1) forwards;
+}
+
+.notepad-face-front {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(0deg);
+}
+
+.notepad-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+.notepad-leaf-shade {
+  animation: notepadFrontShade 0.56s ease-out forwards;
+}
+
+.notepad-under-shadow {
+  animation: notepadUnderShadow 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Spiral paper shadows tuned per theme */
+.notepad-ambient-shadow {
+  box-shadow:
+    0 28px 54px -14px rgba(18, 16, 15, 0.24),
+    0 12px 24px -8px rgba(18, 16, 15, 0.14);
+}
+
+.dark .notepad-ambient-shadow {
+  box-shadow:
+    0 30px 60px -10px rgba(0, 0, 0, 0.72),
+    0 14px 28px -8px rgba(0, 0, 0, 0.52);
+}
+
+/* Subtle horizontal scroll hint animation */
+@keyframes scrollArrowBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+.scroll-arrow-bob {
+  animation: scrollArrowBob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow-bob {
+    animation: none;
+  }
+  .hero-canvas {
+    transition: none;
+  }
+}
